@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Rounding Battle</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Trebuchet MS", sans-serif;
+      background: #f0f8ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      margin: 10px;
+    }
+    #pokemon {
+      max-width: 60vw;
+      max-height: 50vh;
+      object-fit: contain;
+      margin: 20px 0;
+    }
+    #number {
+      font-size: 4em;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+    #controls {
+      margin-top: 20px;
+    }
+    input {
+      padding: 15px;
+      font-size: 2em;
+      text-align: center;
+      width: 250px;
+      border: 2px solid #333;
+      border-radius: 8px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.5em;
+      margin-left: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffcc00;
+    }
+    #feedback {
+      margin-top: 25px;
+      font-size: 2.5em;
+      font-weight: bold;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pokémon Rounding Battle</h1>
+  <img id="pokemon" src="" alt="Pokémon" />
+  <div id="number">Loading...</div>
+  <div id="controls">
+    <input type="text" id="answer" placeholder="Enter rounded number" />
+    <button onclick="checkAnswer()">Attack!</button>
+  </div>
+  <div id="feedback"></div>
+
+  <script>
+    // Sample Pokémon images (swap later for your own if you like)
+   const pokemons = [
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",   // Pikachu  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",    // Bulbasaur  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png",    // Charmander  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",    // Squirtle  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png",   // Jigglypuff  
+
+  // More Pokémon:
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",    // Charizard  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png",   // Butterfree  
+  "https:// raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",  // Mew  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",   // Gengar  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png",  // Mew (alternate)  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",  // Snorlax  
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png"   // Eevee  
+];
+
+
+    let currentNumber = 0;
+    let correctAnswer = 0;
+
+    function getLargestPlace(num) {
+      const length = num.toString().length;
+      return Math.pow(10, length - 1);
+    }
+
+    function roundToLargest(num) {
+      const place = getLargestPlace(num);
+      return Math.round(num / place) * place;
+    }
+
+    function newRound() {
+      // Pick random Pokémon
+      const pokemon = pokemons[Math.floor(Math.random() * pokemons.length)];
+      document.getElementById("pokemon").src = pokemon;
+
+      // Pick random number
+      currentNumber = Math.floor(Math.random() * (999999 - 101 + 1)) + 101;
+      correctAnswer = roundToLargest(currentNumber);
+
+      // Show number
+      document.getElementById("number").textContent = currentNumber;
+
+      // Reset
+      document.getElementById("answer").value = "";
+      document.getElementById("feedback").textContent = "";
+    }
+
+    function checkAnswer() {
+      const userAnswer = parseInt(document.getElementById("answer").value);
+      const feedback = document.getElementById("feedback");
+
+      if (userAnswer === correctAnswer) {
+        feedback.textContent = "Pokémon defeated!";
+        feedback.className = "correct";
+        setTimeout(newRound, 1500);
+      } else {
+        feedback.textContent = "Try again!";
+        feedback.className = "incorrect";
+      }
+    }
+
+    // Start game
+    newRound();
+  </script>
+</body>
+</html>
